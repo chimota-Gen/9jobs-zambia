@@ -5,105 +5,121 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>99Jobs Zambia — Verified Talent Cards</title>
   <style>
-    body { font-family: system-ui, sans-serif; margin: 0; background: #e0f2fe; color: #0f172a; }
-    header { background: #0369a1; color: #fff; padding: 16px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #e0f2fe; color: #0f172a; line-height: 1.5; }
+    header { background: #0369a1; color: #fff; padding: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
     .tabs { display: flex; gap: 8px; padding: 12px 16px; background: #bae6fd; flex-wrap: wrap; }
-    .tabs button { padding: 8px 14px; border: none; border-radius: 6px; font-weight: 700; cursor: pointer; background: #fff; color: #0369a1; }
+    .tabs button { padding: 9px 14px; border: none; border-radius: 6px; font-weight: 700; cursor: pointer; background: #fff; color: #0369a1; }
     .tabs button.active { background: #0369a1; color: #fff; }
     .container { max-width: 960px; margin: 16px auto; padding: 0 14px 40px; }
-    .panel { display: none; } .panel.active { display: block; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
-    .card { background: #f8fafc; border-radius: 10px; padding: 16px; border: 1px solid #cbd5e1; box-shadow: 0 2px 6px rgba(0,0,0,.06); }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+    .card { background: #f8fafc; border-radius: 10px; padding: 16px; border: 1px solid #cbd5e1; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
     .card.vip { border: 2px solid #d97706; background: #fffbeb; }
-    .card.hired { opacity: .88; border: 2px solid #7c3aed; }
-    .badge { display: inline-block; padding: 3px 8px; border-radius: 12px; font-size: .75rem; font-weight: 700; }
+    .card.hired { border: 2px solid #7c3aed; opacity: 0.9; }
+    .top-row { display: flex; gap: 12px; align-items: center; margin-bottom: 10px; }
+    .avatar { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 2px solid #0284c7; background: #cbd5e1; flex-shrink: 0; }
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 700; margin-bottom: 4px; }
     .b-vip { background: #fef3c7; color: #b45309; }
     .b-std { background: #e2e8f0; color: #334155; }
     .b-hired { background: #ede9fe; color: #6d28d9; }
-    .avatar { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 2px solid #0284c7; background: #cbd5e1; }
-    input, select, textarea { width: 100%; padding: 9px; margin: 6px 0 12px; border: 1px solid #94a3b8; border-radius: 6px; box-sizing: border-box; }
-    .btn { width: 100%; padding: 11px; border: none; border-radius: 7px; font-weight: 700; cursor: pointer; margin-top: 6px; text-decoration: none; display: inline-block; text-align: center; box-sizing: border-box; }
+    .score-box { background: #e0f2fe; border-left: 4px solid #0284c7; padding: 8px 10px; border-radius: 6px; margin: 8px 0; font-size: 0.88rem; }
+    input, select, textarea { width: 100%; padding: 10px; margin: 6px 0 12px; border: 1px solid #94a3b8; border-radius: 6px; font-size: 0.95rem; }
+    .btn { width: 100%; padding: 11px; border: none; border-radius: 7px; font-weight: 700; cursor: pointer; margin-top: 6px; text-decoration: none; display: inline-block; text-align: center; font-size: 0.92rem; }
     .btn-wa { background: #25d366; color: #052e16; }
     .btn-blue { background: #0284c7; color: #fff; }
-    .btn-red { background: #dc2626; color: #fff; padding: 6px 10px; width: auto; font-size: .8rem; }
-    .btn-sm { width: auto; padding: 6px 10px; font-size: .8rem; }
+    .btn-red { background: #dc2626; color: #fff; width: auto; padding: 6px 12px; font-size: 0.8rem; }
+    .btn-sm { width: auto; padding: 7px 12px; font-size: 0.82rem; margin-top: 0; }
+    .btn:disabled { background: #cbd5e1; color: #475569; cursor: not-allowed; }
   </style>
 </head>
 <body>
 
 <header>
-  <div><strong>🇿🇲 99JOBS ZAMBIA</strong><br><small>Reverse Recruitment &amp; WhatsApp Video Interviews</small></div>
+  <div>
+    <strong>🇿🇲 99JOBS ZAMBIA</strong><br>
+    <small>Reverse Recruitment &amp; WhatsApp Video Interviews</small>
+  </div>
   <a class="btn btn-wa btn-sm" href="https://wa.me" target="_blank">📲 Admin WhatsApp</a>
 </header>
 
 <div class="tabs">
-  <button class="active" onclick="showTab('scout', this)">🏢 Scout Talent</button>
-  <button onclick="showTab('youth', this)">🎓 Create Card</button>
-  <button onclick="showTab('rules', this)">📜 Rules &amp; Pricing</button>
-  <button onclick="showTab('admin', this)">🔐 Admin</button>
+  <button id="tab-scout" class="active" onclick="showTab('scout')">🏢 Scout Talent</button>
+  <button id="tab-youth" onclick="showTab('youth')">🎓 Create Card</button>
+  <button id="tab-rules" onclick="showTab('rules')">📜 Rules &amp; Pricing</button>
+  <button id="tab-admin" onclick="showTab('admin')">🔐 Admin</button>
 </div>
 
 <div class="container">
-  <!-- SCOUT TAB -->
+  <!-- SCOUT TALENT PANEL -->
   <div id="scout" class="panel active">
     <p><strong>90-Point Rating:</strong> Exp (30) + Skills (30) + Courses (25) + Hidden Prof. (5). Pay-As-You-Go: <strong>K5</strong> Std / <strong>K15</strong> VIP or <strong>K150/mo</strong> Unlimited.</p>
-    <div style="display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
-      <input id="fField" placeholder="Filter by Field (e.g. Fisheries, Accounting)" oninput="renderCards()" style="max-width:300px; margin:0;">
+    <div style="display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap;">
+      <input id="fField" placeholder="Filter by Field, Qualification, or University..." oninput="renderCards()" style="max-width:340px; margin:0;">
       <select id="fStatus" onchange="renderCards()" style="max-width:200px; margin:0;">
         <option value="ALL">All Statuses</option>
         <option value="AVAILABLE">Available Only</option>
         <option value="HIRED">Recently Hired (✅)</option>
       </select>
     </div>
-    <div id="board" class="grid">Loading candidates...</div>
+    <div id="board" class="grid">Loading candidates from database...</div>
   </div>
 
-  <!-- YOUTH FORM TAB -->
+  <!-- CREATE CARD PANEL -->
   <div id="youth" class="panel">
     <div class="card">
       <h3>Submit Your Talent Card (Free K0 or VIP K50)</h3>
-      <select id="yTier"><option value="FREE (K0)">Standard Card — FREE (K0)</option><option value="VIP (K50)">VIP Verified + Tailored CV — K50</option></select>
+      <select id="yTier">
+        <option value="FREE (K0)">Standard Card — FREE (K0)</option>
+        <option value="VIP (K50)">VIP Verified + Tailored CV — K50</option>
+      </select>
       <input id="yName" placeholder="Full Name *">
-      <input id="yInst" placeholder="Graduated Institution (e.g. CBU, UNZA, NRDC) *">
-      <input id="yQual" placeholder="Qualification & Year (e.g. BSc Fisheries, 2025) *">
-      <input id="yDist" placeholder="District (e.g. Lusaka, Kitwe) *">
+      <input id="yInst" placeholder="Graduated Institution (e.g. Copperbelt University, UNZA, NRDC) *">
+      <input id="yQual" placeholder="Qualification & Year (e.g. BSc Fisheries & Aquaculture, 2025) *">
+      <input id="yDist" placeholder="District (e.g. Lusaka, Kitwe, Ndola) *">
       <input id="yPhone" placeholder="Your WhatsApp Number (e.g. 097XXXXXXX) *">
-      <input id="yCourses" placeholder="Top 5 Courses & % (e.g. Math 72%, Aquaculture 84%...) *">
+      <input id="yCourses" placeholder="Top 5 Courses & % (e.g. Aquaculture 84%, Nutrition 81%...) *">
       <input id="ySkills" placeholder="Top Skills (e.g. Advanced Excel, Fluent English, Bemba) *">
       <textarea id="yExp" rows="2" placeholder="Past Experience / Attachment Summary *"></textarea>
       <input id="yGrowth" placeholder="1 Honest Growth Area (e.g. Learning GIS Mapping) *">
-      <button class="btn btn-wa" onclick="sendYouthWA()">📲 Send Card &amp; Attach Photo on WhatsApp</button>
+      <button class="btn btn-wa" onclick="sendYouthWA()">📲 Send Card &amp; Attach Headshot on WhatsApp</button>
     </div>
   </div>
 
-  <!-- RULES TAB -->
+  <!-- RULES & PRICING PANEL -->
   <div id="rules" class="panel">
     <div class="card">
       <h3>Rating Formula (90 Points) &amp; Platform Rules</h3>
       <ul>
-        <li><strong>Knowledge &amp; Experience (30/30):</strong> Attachments, internships &amp; work history.</li>
-        <li><strong>Quality of Skills (30/30):</strong> English, local languages, Excel, fieldwork &amp; teamwork.</li>
+        <li><strong>Knowledge &amp; Experience (30/30):</strong> Field attachments, internships &amp; work history.</li>
+        <li><strong>Quality of Skills (30/30):</strong> English, local languages, MS Excel, fieldwork &amp; teamwork.</li>
         <li><strong>Course Ratings (25/25):</strong> Calculated from Top 5 academic marks.</li>
         <li><strong>Hidden Professional Index (5/5):</strong> 5/5 for VIP Verified; 3.5/5 baseline for Standard.</li>
-        <li><strong>Hired Policy:</strong> Placed candidates stay visible with a <strong>✅ HIRED</strong> badge for 14–30 days with unlocks disabled. Zero placement commissions.</li>
+        <li><strong>Employer Pricing:</strong> K5 per Standard unlock, K15 per VIP Verified unlock, or K150/month Unlimited Pass. Zero placement commissions.</li>
+        <li><strong>Hired Policy:</strong> Placed candidates stay visible with a <strong>✅ HIRED</strong> badge for 14–30 days with unlocks disabled.</li>
       </ul>
     </div>
   </div>
 
-  <!-- ADMIN TAB -->
+  <!-- ADMIN PANEL -->
   <div id="admin" class="panel">
-    <div id="loginBox" class="card" style="max-width:400px;">
+    <div id="loginBox" class="card" style="max-width:420px;">
       <h3>🔐 Admin Login</h3>
       <input id="admEmail" type="email" placeholder="Admin Email">
       <input id="admPass" type="password" placeholder="Admin Password">
       <button class="btn btn-blue" onclick="adminLogin()">Sign In</button>
     </div>
+
     <div id="adminDash" class="card" style="display:none;">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <h3>Publish Live Candidate</h3>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="margin:0;">Publish Live Candidate</h3>
         <button class="btn btn-red" onclick="adminLogout()">Logout</button>
       </div>
-      <select id="aTier"><option value="VIP">VIP Verified (K15 Unlock)</option><option value="STD">Standard (K5 Unlock)</option></select>
+      <select id="aTier">
+        <option value="VIP">VIP Verified (K15 Unlock)</option>
+        <option value="STD">Standard (K5 Unlock)</option>
+      </select>
       <input id="aName" placeholder="Candidate Full Name *">
       <input id="aPhoto" placeholder="Photo URL (or leave blank for default avatar)">
       <input id="aInst" placeholder="Graduated Institution (e.g. Copperbelt University) *">
@@ -120,53 +136,37 @@
         <input id="sProf" type="number" max="5" step="0.5" placeholder="Prof /5">
       </div>
       <button class="btn btn-blue" onclick="addCandidate()">➕ Publish to Live Board</button>
-      <hr>
+      <hr style="margin:18px 0;">
       <h4>Manage Live Candidates</h4>
       <div id="adminList"></div>
     </div>
   </div>
 </div>
 
-<script type="module">
-  import { initializeApp } from "https://gstatic.com";
-  import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://gstatic.com";
-  import { getFirestore, collection, addDoc, getDocs, updateDoc, deleteDoc, doc } from "https://gstatic.com";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyC1KQfRAEBpFICZpz4-yQnbzXqA7XSYPSA",
-    authDomain: "https://firebaseapp.com",
-    projectId: "chimotagen",
-    storageBucket: "chimotagen.firebasestorage.app",
-    messagingSenderId: "227712666146",
-    appId: "1:227712666146:web:23a56d4c41e33d363f187b"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db = getFirestore(app);
-  const DEFAULT_IMG = "data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230284c7'/%3E%3Ccircle cx='50' cy='38' r='18' fill='%23e0f2fe'/%3E%3Cpath d='M20 88 C20 66, 80 66, 80 88' fill='%23e0f2fe'/%3E%3C/svg%3E";
-  let allCandidates = [];
-
-  window.showTab = (id, btn) => {
+<!-- Tab switching works immediately even before Firebase finishes loading -->
+<script>
+  function showTab(id) {
     document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
     document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('active'));
     document.getElementById(id).classList.add('active');
-    btn.classList.add('active');
-  };
-
-  async function loadCandidates() {
-    const snap = await getDocs(collection(db, "candidates"));
-    allCandidates = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    renderCards();
-    renderAdminList();
+    document.getElementById('tab-' + id).classList.add('active');
   }
 
-  window.renderCards = () => {
-    const f = document.getElementById("fField").value.toLowerCase();
-    const st = document.getElementById("fStatus").value;
-    const filtered = allCandidates.filter(c =>
-      (!f || (c.field + c.qual + c.inst).toLowerCase().includes(f)) &&
-      (st === "ALL" || (c.status || "AVAILABLE") === st)
-    );
-    document.getElementById("board").innerHTML = filtered.length ? filtered.map(c => {
-      const isHired = c.status === "HIRED";
+  function sendYouthWA() {
+    const name = document.getElementById('yName').value.trim();
+    const inst = document.getElementById('yInst').value.trim();
+    const qual = document.getElementById('yQual').value.trim();
+    const dist = document.getElementById('yDist').value.trim();
+    const phone = document.getElementById('yPhone').value.trim();
+    if (!name || !inst || !qual || !phone) {
+      alert("Please fill in your Name, Graduated Institution, Qualification, and WhatsApp Number.");
+      return;
+    }
+    const txt =
+      `*🇿🇲 NEW TALENT CARD (${document.getElementById('yTier').value})*\n` +
+      `*Name:* ${name}\n` +
+      `*Institution:* ${inst}\n` +
+      `*Qualification:* ${qual}\n` +
+      `*District:* ${dist}\n` +
+      `*WhatsApp:* ${phone}\n` +
+      `*Courses:* ${document.getElementById('yCourses').value}\n` +
