@@ -3,170 +3,1085 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>99Jobs Zambia — Verified Talent Cards</title>
+  <title>99Jobs Zambia — Verified Talent Cards & WhatsApp Video Interviews</title>
   <style>
+    :root {
+      --primary: #064e3b;
+      --primary-light: #047857;
+      --accent: #d97706;
+      --accent-bg: #fef3c7;
+      --wa-green: #25d366;
+      --wa-dark: #075e54;
+      --sky-bg: #e0f2fe;
+      --sky-card: #f0f9ff;
+      --sky-border: #7dd3fc;
+      --sky-deep: #0369a1;
+      --slate-bg: #e2e8f0;
+      --hired-purple: #6d28d9;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+    }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: #e0f2fe; color: #0f172a; line-height: 1.5; }
-    header { background: #0369a1; color: #fff; padding: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-    .tabs { display: flex; gap: 8px; padding: 12px 16px; background: #bae6fd; flex-wrap: wrap; }
-    .tabs button { padding: 9px 14px; border: none; border-radius: 6px; font-weight: 700; cursor: pointer; background: #fff; color: #0369a1; }
-    .tabs button.active { background: #0369a1; color: #fff; }
-    .container { max-width: 960px; margin: 16px auto; padding: 0 14px 40px; }
-    .panel { display: none; }
-    .panel.active { display: block; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
-    .card { background: #f8fafc; border-radius: 10px; padding: 16px; border: 1px solid #cbd5e1; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
-    .card.vip { border: 2px solid #d97706; background: #fffbeb; }
-    .card.hired { border: 2px solid #7c3aed; opacity: 0.9; }
-    .top-row { display: flex; gap: 12px; align-items: center; margin-bottom: 10px; }
-    .avatar { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 2px solid #0284c7; background: #cbd5e1; flex-shrink: 0; }
-    .badge { display: inline-block; padding: 3px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 700; margin-bottom: 4px; }
-    .b-vip { background: #fef3c7; color: #b45309; }
-    .b-std { background: #e2e8f0; color: #334155; }
-    .b-hired { background: #ede9fe; color: #6d28d9; }
-    .score-box { background: #e0f2fe; border-left: 4px solid #0284c7; padding: 8px 10px; border-radius: 6px; margin: 8px 0; font-size: 0.88rem; }
-    input, select, textarea { width: 100%; padding: 10px; margin: 6px 0 12px; border: 1px solid #94a3b8; border-radius: 6px; font-size: 0.95rem; }
-    .btn { width: 100%; padding: 11px; border: none; border-radius: 7px; font-weight: 700; cursor: pointer; margin-top: 6px; text-decoration: none; display: inline-block; text-align: center; font-size: 0.92rem; }
-    .btn-wa { background: #25d366; color: #052e16; }
-    .btn-blue { background: #0284c7; color: #fff; }
-    .btn-red { background: #dc2626; color: #fff; width: auto; padding: 6px 12px; font-size: 0.8rem; }
-    .btn-sm { width: auto; padding: 7px 12px; font-size: 0.82rem; margin-top: 0; }
-    .btn:disabled { background: #cbd5e1; color: #475569; cursor: not-allowed; }
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 25%, #f1f5f9 100%);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #0c4a6e, var(--primary));
+      color: white;
+      padding: 18px 16px;
+      border-bottom: 4px solid var(--accent);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    }
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand h1 { margin: 0; font-size: 1.5rem; letter-spacing: 0.3px; }
+    .brand p { margin: 3px 0 0; font-size: 0.88rem; opacity: 0.92; }
+    .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .hdr-btn {
+      text-decoration: none;
+      padding: 9px 15px;
+      border-radius: 22px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      border: none;
+    }
+    .hdr-wa { background: var(--wa-green); color: #052e16; }
+    .hdr-vid { background: #38bdf8; color: #082f49; }
+
+    /* Navigation Tabs */
+    .tabs {
+      max-width: 1100px;
+      margin: 16px auto 0;
+      padding: 0 14px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: rgba(255,255,255,0.85);
+      border: 1px solid var(--sky-border);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      color: #0c4a6e;
+      transition: all 0.2s;
+    }
+    .tab-btn.active {
+      background: #0369a1;
+      color: white;
+      border-color: #0369a1;
+      box-shadow: 0 2px 6px rgba(3, 105, 161, 0.3);
+    }
+
+    .container { max-width: 1100px; margin: 16px auto 45px; padding: 0 14px; }
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .card {
+      background: #f8fafc;
+      border: 1px solid var(--sky-border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(12, 74, 110, 0.07);
+      margin-bottom: 18px;
+    }
+    h2 { margin-top: 0; font-size: 1.2rem; color: #0c4a6e; border-bottom: 2px solid #bae6fd; padding-bottom: 8px; }
+    h3 { margin: 14px 0 8px; font-size: 1rem; color: #0f172a; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(305px, 1fr)); gap: 16px; }
+    label { display: block; font-size: 0.84rem; font-weight: 700; margin-bottom: 4px; color: #1e293b; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #94a3b8;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      background: #ffffff;
+    }
+
+    /* Tier Selector */
+    .tier-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin: 12px 0; }
+    .tier-box {
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      cursor: pointer;
+      background: #f1f5f9;
+    }
+    .tier-box.selected-free { border-color: #0284c7; background: #e0f2fe; }
+    .tier-box.selected-vip { border-color: var(--accent); background: var(--accent-bg); }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 12px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .badge-vip { background: var(--accent); color: white; }
+    .badge-free { background: #0284c7; color: white; }
+    .badge-hired { background: var(--hired-purple); color: white; }
+    .badge-score { background: #064e3b; color: #ecfdf5; font-size: 0.82rem; }
+
+    /* Subject Rows & Weighted Rating Breakdown */
+    .subj-row { display: grid; grid-template-columns: 2fr 1fr; gap: 8px; margin-bottom: 8px; }
+    .score-panel {
+      background: linear-gradient(135deg, #0c4a6e, #0369a1);
+      color: white;
+      padding: 14px;
+      border-radius: 10px;
+      margin-top: 12px;
+    }
+    .score-breakdown {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 0.8rem;
+    }
+    .score-pill {
+      background: rgba(255,255,255,0.14);
+      padding: 6px 8px;
+      border-radius: 6px;
+    }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      padding: 11px 15px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      width: 100%;
+    }
+    .btn-wa { background: var(--wa-green); color: #052e16; }
+    .btn-wa:hover { background: #20bd5a; }
+    .btn-wa-video { background: var(--wa-dark); color: white; }
+    .btn-wa-video:hover { background: #064e3b; }
+    .btn-gold { background: var(--accent); color: white; }
+    .btn-dark { background: #0c4a6e; color: white; }
+    .btn-hired { background: #ede9fe; color: #5b21b6; border: 1px solid #c4b5fd; cursor: default; }
+
+    /* Sky-Blue & Cool Slate Profile Cards with Portrait Pictures */
+    .talent-card {
+      background: linear-gradient(180deg, #e0f2fe 0%, #f1f5f9 100%);
+      border: 1.5px solid #7dd3fc;
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 4px 10px rgba(3, 105, 161, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s;
+    }
+    .talent-card:hover { transform: translateY(-2px); }
+    .talent-card.vip-card {
+      background: linear-gradient(180deg, #fef3c7 0%, #e0f2fe 38%, #f8fafc 100%);
+      border: 2px solid var(--accent);
+    }
+    .talent-card.hired-card {
+      background: linear-gradient(180deg, #f3e8ff 0%, #e2e8f0 100%);
+      border: 2px solid #a855f7;
+      opacity: 0.94;
+    }
+
+    .profile-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .avatar-wrap {
+      position: relative;
+      flex-shrink: 0;
+    }
+    .avatar-img {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #0284c7;
+      background: #cbd5e1;
+    }
+    .vip-card .avatar-img { border-color: var(--accent); }
+    .hired-card .avatar-img { border-color: var(--hired-purple); filter: grayscale(25%); }
+
+    .tc-name { font-size: 1.08rem; font-weight: 800; margin: 0; color: #0f172a; }
+    .tc-meta { font-size: 0.81rem; color: #334155; margin: 2px 0 4px; }
+
+    /* Rating Meter Bar */
+    .rating-box {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid #bae6fd;
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin: 8px 0;
+    }
+    .rating-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #0c4a6e;
+    }
+    .meter-track {
+      height: 8px;
+      background: #cbd5e1;
+      border-radius: 6px;
+      overflow: hidden;
+      margin: 5px 0;
+    }
+    .meter-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #0284c7, #059669);
+    }
+    .rating-weights {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px;
+      font-size: 0.72rem;
+      color: #475569;
+    }
+
+    .tc-section { font-size: 0.81rem; margin: 8px 0; padding-top: 8px; border-top: 1px dashed #94a3b8; }
+    .pill-list { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+    .pill { background: #ffffff; border: 1px solid #cbd5e1; padding: 3px 7px; border-radius: 6px; font-size: 0.75rem; font-weight: 600; color: #1e293b; }
+    .growth-box { background: #ecfdf5; border-left: 3px solid #059669; padding: 6px 8px; font-size: 0.79rem; margin: 8px 0; border-radius: 4px; }
+    .tc-actions { display: grid; gap: 8px; margin-top: 10px; }
+
+    /* Photo Preview in Youth Form */
+    .photo-preview-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #e0f2fe;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px dashed #0284c7;
+      margin-top: 6px;
+    }
+    .photo-preview-box img {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #0284c7;
+      background: #cbd5e1;
+    }
+
+    /* Pricing Bundles */
+    .bundle-box {
+      border: 1px solid #7dd3fc;
+      border-radius: 10px;
+      padding: 14px;
+      background: #e0f2fe;
+      text-align: center;
+    }
+    .bundle-price { font-size: 1.4rem; font-weight: 800; color: #0c4a6e; margin: 4px 0; }
+
+    /* WhatsApp Video Call Studio */
+    .video-studio {
+      background: #dcfce7;
+      border: 2px solid #4ade80;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+    .link-box {
+      background: white;
+      border: 1px solid #86efac;
+      padding: 10px;
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 0.86rem;
+      word-break: break-all;
+      margin: 10px 0;
+    }
+
+    /* Rules List */
+    .rule-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+    .do-box { background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 10px; padding: 14px; }
+    .dont-box { background: #fef2f2; border: 1px solid #fecaca; border-radius: 10px; padding: 14px; }
+    ul { padding-left: 18px; margin: 6px 0; font-size: 0.88rem; }
+    li { margin-bottom: 6px; }
+
+    /* Floating WhatsApp Help Button */
+    .float-wa {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: var(--wa-green);
+      color: #052e16;
+      padding: 12px 16px;
+      border-radius: 30px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
   </style>
 </head>
 <body>
 
 <header>
-  <div>
-    <strong>🇿🇲 99JOBS ZAMBIA</strong><br>
-    <small>Reverse Recruitment &amp; WhatsApp Video Interviews</small>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>🇿🇲 99JOBS ZAMBIA</h1>
+      <p>Verified Graduate Talent Cards &amp; Direct WhatsApp Video Interviews</p>
+    </div>
+    <div class="header-actions">
+      <a class="hdr-btn hdr-wa" href="https://wa.me/260972440523?text=Hello%2099Jobs%20Zambia%20Admin!%20I%20need%20help%20on%20the%20platform." target="_blank">📲 Admin WhatsApp</a>
+      <button class="hdr-btn hdr-vid" onclick="switchTab('videoTab')">📹 WhatsApp Video Call Invite</button>
+    </div>
   </div>
-  <a class="btn btn-wa btn-sm" href="https://wa.me" target="_blank">📲 Admin WhatsApp</a>
 </header>
 
 <div class="tabs">
-  <button id="tab-scout" class="active" onclick="showTab('scout')">🏢 Scout Talent</button>
-  <button id="tab-youth" onclick="showTab('youth')">🎓 Create Card</button>
-  <button id="tab-rules" onclick="showTab('rules')">📜 Rules &amp; Pricing</button>
-  <button id="tab-admin" onclick="showTab('admin')">🔐 Admin</button>
+  <button class="tab-btn active" id="btn-employerTab" onclick="switchTab('employerTab')">🏢 Scout Talent Cards (Employers)</button>
+  <button class="tab-btn" id="btn-youthTab" onclick="switchTab('youthTab')">🎓 Create Talent Card + Photo (Youth)</button>
+  <button class="tab-btn" id="btn-videoTab" onclick="switchTab('videoTab')">📹 WhatsApp Video Call Scheduler</button>
+  <button class="tab-btn" id="btn-rulesTab" onclick="switchTab('rulesTab')">📜 Rating Formula &amp; Rules</button>
 </div>
 
 <div class="container">
-  <!-- SCOUT TALENT PANEL -->
-  <div id="scout" class="panel active">
-    <p><strong>90-Point Rating:</strong> Exp (30) + Skills (30) + Courses (25) + Hidden Prof. (5). Pay-As-You-Go: <strong>K5</strong> Std / <strong>K15</strong> VIP or <strong>K150/mo</strong> Unlimited.</p>
-    <div style="display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap;">
-      <input id="fField" placeholder="Filter by Field, Qualification, or University..." oninput="renderCards()" style="max-width:340px; margin:0;">
-      <select id="fStatus" onchange="renderCards()" style="max-width:200px; margin:0;">
-        <option value="ALL">All Statuses</option>
-        <option value="AVAILABLE">Available Only</option>
-        <option value="HIRED">Recently Hired (✅)</option>
-      </select>
-    </div>
-    <div id="board" class="grid">Loading candidates from database...</div>
-  </div>
 
-  <!-- CREATE CARD PANEL -->
-  <div id="youth" class="panel">
+  <!-- TAB 1: EMPLOYER SCOUTING BOARD -->
+  <div id="employerTab" class="section active">
     <div class="card">
-      <h3>Submit Your Talent Card (Free K0 or VIP K50)</h3>
-      <select id="yTier">
-        <option value="FREE (K0)">Standard Card — FREE (K0)</option>
-        <option value="VIP (K50)">VIP Verified + Tailored CV — K50</option>
-      </select>
-      <input id="yName" placeholder="Full Name *">
-      <input id="yInst" placeholder="Graduated Institution (e.g. Copperbelt University, UNZA, NRDC) *">
-      <input id="yQual" placeholder="Qualification & Year (e.g. BSc Fisheries & Aquaculture, 2025) *">
-      <input id="yDist" placeholder="District (e.g. Lusaka, Kitwe, Ndola) *">
-      <input id="yPhone" placeholder="Your WhatsApp Number (e.g. 097XXXXXXX) *">
-      <input id="yCourses" placeholder="Top 5 Courses & % (e.g. Aquaculture 84%, Nutrition 81%...) *">
-      <input id="ySkills" placeholder="Top Skills (e.g. Advanced Excel, Fluent English, Bemba) *">
-      <textarea id="yExp" rows="2" placeholder="Past Experience / Attachment Summary *"></textarea>
-      <input id="yGrowth" placeholder="1 Honest Growth Area (e.g. Learning GIS Mapping) *">
-      <button class="btn btn-wa" onclick="sendYouthWA()">📲 Send Card &amp; Attach Headshot on WhatsApp</button>
+      <h2>Employer Scouting &amp; Pay-As-You-Go Unlocks (Zero Placement Commissions)</h2>
+      <p style="font-size:0.9rem; color:var(--muted); margin-top:0;">
+        Every candidate is scored using our <strong>100-Point Weighted Rating</strong>: <strong>50% Course Grades</strong> + <strong>25% Quality of Skills</strong> + <strong>15% Hidden Professional Index</strong> + <strong>10% Knowledge &amp; Experience</strong>. Unlock any available candidate via MoMo (<strong>0972440523</strong>) to start a live <strong>WhatsApp Video Call</strong>.
+      </p>
+
+      <!-- Prepaid Bundles -->
+      <div class="grid-3" style="margin-bottom:16px;">
+        <div class="bundle-box">
+          <div style="font-weight:700; font-size:0.85rem; color:#0369a1;">⚡ STARTER UNLOCK PACK</div>
+          <div class="bundle-price">K25</div>
+          <div style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;">Unlocks <strong>5 Standard</strong> candidates (or 1 VIP + 2 Standard)</div>
+          <a class="btn btn-wa" href="https://wa.me/260972440523?text=Hello%2099Jobs%20Zambia!%20I%20want%20to%20buy%20the%20K25%20Starter%20Unlock%20Pack%20(5%20Standard%20Unlocks)." target="_blank">📲 Buy K25 Pack via WhatsApp</a>
+        </div>
+        <div class="bundle-box" style="border:2px solid var(--accent); background:#fef3c7;">
+          <div style="font-weight:700; font-size:0.85rem; color:#b45309;">👑 HIRING MANAGER BUNDLE</div>
+          <div class="bundle-price" style="color:#92400e;">K50</div>
+          <div style="font-size:0.82rem; color:#78350f; margin-bottom:10px;">Unlocks <strong>3 VIP Verified</strong> + <strong>1 Standard</strong> candidate</div>
+          <a class="btn btn-gold" href="https://wa.me/260972440523?text=Hello%2099Jobs%20Zambia!%20I%20want%20to%20buy%20the%20K50%20Hiring%20Manager%20Bundle%20(3%20VIP%20%2B%201%20Standard)." target="_blank">📲 Buy K50 VIP Pack via WhatsApp</a>
+        </div>
+        <div class="bundle-box">
+          <div style="font-weight:700; font-size:0.85rem; color:#0369a1;">🚀 UNLIMITED 30-DAY PASS</div>
+          <div class="bundle-price">K150 / mo</div>
+          <div style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;"><strong>Unlimited</strong> candidate unlocks &amp; WhatsApp video invites for 30 days</div>
+          <a class="btn btn-dark" href="https://wa.me/260972440523?text=Hello%2099Jobs%20Zambia!%20I%20want%20to%20activate%20the%20K150%20Unlimited%2030-Day%20Employer%20Pass." target="_blank">📲 Activate K150 Pass via WhatsApp</a>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="grid-3" style="background:#e0f2fe; padding:12px; border-radius:10px; border:1px solid #7dd3fc;">
+        <div>
+          <label for="filterField">Filter by Field of Study</label>
+          <select id="filterField" onchange="renderCards()">
+            <option value="ALL">All Fields of Study</option>
+            <option value="Fisheries & Aquaculture">Fisheries &amp; Aquaculture</option>
+            <option value="Accounting & Finance">Accounting &amp; Finance</option>
+            <option value="Civil & Electrical Engineering">Civil &amp; Electrical Engineering</option>
+            <option value="Agriculture & Agribusiness">Agriculture &amp; Agribusiness</option>
+          </select>
+        </div>
+        <div>
+          <label for="filterQual">Filter by Qualification Level</label>
+          <select id="filterQual" onchange="renderCards()">
+            <option value="ALL">All Qualifications</option>
+            <option value="Degree">Bachelor's Degree</option>
+            <option value="Diploma">Diploma</option>
+            <option value="Certificate">Certificate / Trade</option>
+          </select>
+        </div>
+        <div>
+          <label for="filterStatus">Availability Status</label>
+          <select id="filterStatus" onchange="renderCards()">
+            <option value="ALL">Show All (Available &amp; Recently Hired)</option>
+            <option value="AVAILABLE">Available for Interview Only</option>
+            <option value="HIRED">Recently Hired Showcase (✅ HIRED)</option>
+          </select>
+        </div>
+      </div>
     </div>
+
+    <!-- Talent Cards Container -->
+    <div id="cardsContainer" class="grid-3"></div>
   </div>
 
-  <!-- RULES & PRICING PANEL -->
-  <div id="rules" class="panel">
+  <!-- TAB 2: YOUTH TALENT CARD BUILDER -->
+  <div id="youthTab" class="section">
     <div class="card">
-      <h3>Rating Formula (90 Points) &amp; Platform Rules</h3>
-      <ul>
-        <li><strong>Knowledge &amp; Experience (30/30):</strong> Field attachments, internships &amp; work history.</li>
-        <li><strong>Quality of Skills (30/30):</strong> English, local languages, MS Excel, fieldwork &amp; teamwork.</li>
-        <li><strong>Course Ratings (25/25):</strong> Calculated from Top 5 academic marks.</li>
-        <li><strong>Hidden Professional Index (5/5):</strong> 5/5 for VIP Verified; 3.5/5 baseline for Standard.</li>
-        <li><strong>Employer Pricing:</strong> K5 per Standard unlock, K15 per VIP Verified unlock, or K150/month Unlimited Pass. Zero placement commissions.</li>
-        <li><strong>Hired Policy:</strong> Placed candidates stay visible with a <strong>✅ HIRED</strong> badge for 14–30 days with unlocks disabled.</li>
-      </ul>
+      <h2>Create Your Visual Talent Card + Profile Photo (Free or K50 VIP)</h2>
+      <p style="font-size:0.9rem; color:var(--muted); margin-top:0;">
+        Your overall score is calculated automatically: <strong>50% Course Grades</strong> + <strong>25% Quality of Skills</strong> + <strong>15% Hidden Professional Index</strong> + <strong>10% Knowledge &amp; Experience</strong>.
+      </p>
+
+      <!-- Choose Free vs VIP -->
+      <label>Step 1: Choose Your Listing Package *</label>
+      <div class="tier-grid">
+        <div class="tier-box selected-free" id="boxFree" onclick="selectYouthTier('FREE')">
+          <span class="badge badge-free">100% FREE</span>
+          <h3 style="margin:6px 0 4px;">Standard Talent Card — K0</h3>
+          <p style="font-size:0.82rem; margin:0; color:var(--muted);">Listed in the public directory with your photo, weighted score, and skills. Employers pay K5 to unlock your WhatsApp contact.</p>
+        </div>
+        <div class="tier-box" id="boxVip" onclick="selectYouthTier('VIP')">
+          <span class="badge badge-vip">RECOMMENDED — FASTEST HIRING</span>
+          <h3 style="margin:6px 0 4px;">VIP Verified Card + Tailored CV — K50</h3>
+          <p style="font-size:0.82rem; margin:0; color:var(--muted);">Includes <strong>automatic CV creation &amp; tailoring</strong>, enhanced portrait photo, <strong>Verified Gold Badge</strong>, and top-of-board placement.</p>
+        </div>
+      </div>
+
+      <h3>Step 2: Profile Photo, Personal &amp; Experience Details (10% Weight)</h3>
+      <div class="grid-2">
+        <div>
+          <label>Upload Profile Picture (Previewed Live) *</label>
+          <input type="file" id="yPhotoInput" accept="image/*" onchange="previewYouthPhoto(event)">
+          <div class="photo-preview-box">
+            <img id="yPhotoPreview" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230284c7'/%3E%3Ccircle cx='50' cy='38' r='18' fill='%23e0f2fe'/%3E%3Cpath d='M20 88 C20 66, 80 66, 80 88' fill='%23e0f2fe'/%3E%3C/svg%3E" alt="Profile Preview">
+            <div style="font-size:0.8rem; color:#0c4a6e;">
+              <strong>Clear Headshot Photo</strong><br>
+              You will also attach this photo in WhatsApp when submitting so we publish it on your live card.
+            </div>
+          </div>
+        </div>
+        <div>
+          <label>Knowledge &amp; Past Experience Level (10% of Score) *</label>
+          <select id="yExpLevel" onchange="calcWeightedScore()">
+            <option value="95">2+ Years Full-Time / Strong Industry Track Record</option>
+            <option value="85" selected>6–18 Months Field Attachment / Internship / Enumerator</option>
+            <option value="75">3–6 Months Industrial Attachment / Volunteering</option>
+            <option value="65">Fresh Graduate (Academic Projects &amp; Practicals Only)</option>
+          </select>
+          <label style="margin-top:8px;">Past Experience Summary *</label>
+          <input type="text" id="yExp" placeholder="e.g. Field Associate at WorldFish & 2022 Census Enumerator">
+        </div>
+        <div>
+          <label>Full Name *</label>
+          <input type="text" id="yName" placeholder="e.g. Mutale Banda">
+        </div>
+        <div>
+          <label>Age &amp; District *</label>
+          <div style="display:grid; grid-template-columns: 1fr 2fr; gap:8px;">
+            <input type="number" id="yAge" placeholder="Age (24)">
+            <input type="text" id="yDistrict" placeholder="District (e.g. Lusaka)">
+          </div>
+        </div>
+        <div>
+          <label>Your WhatsApp Phone Number *</label>
+          <input type="tel" id="yPhone" placeholder="e.g. 097XXXXXXX">
+        </div>
+        <div>
+          <label>Qualification Level &amp; Completion Year *</label>
+          <div style="display:grid; grid-template-columns: 2fr 1fr; gap:8px;">
+            <select id="yQual">
+              <option value="Degree">Bachelor's Degree</option>
+              <option value="Diploma">Diploma</option>
+              <option value="Certificate">Certificate / Trade</option>
+            </select>
+            <input type="text" id="yYear" placeholder="2025">
+          </div>
+        </div>
+        <div style="grid-column: 1 / -1;">
+          <label>Field of Study *</label>
+          <input type="text" id="yField" placeholder="e.g. Fisheries & Aquaculture">
+        </div>
+      </div>
+
+      <h3>Step 3: Top 5 Courses &amp; Percentage Marks (50% Weight)</h3>
+      <div class="subj-row">
+        <input type="text" id="s1Name" placeholder="Course 1 (e.g. Aquaculture Systems)">
+        <input type="number" id="s1Mark" placeholder="Mark % (e.g. 84)" oninput="calcWeightedScore()">
+      </div>
+      <div class="subj-row">
+        <input type="text" id="s2Name" placeholder="Course 2 (e.g. Water Quality Management)">
+        <input type="number" id="s2Mark" placeholder="Mark % (e.g. 79)" oninput="calcWeightedScore()">
+      </div>
+      <div class="subj-row">
+        <input type="text" id="s3Name" placeholder="Course 3 (e.g. Fish Nutrition)">
+        <input type="number" id="s3Mark" placeholder="Mark % (e.g. 81)" oninput="calcWeightedScore()">
+      </div>
+      <div class="subj-row">
+        <input type="text" id="s4Name" placeholder="Course 4 (e.g. Mathematics)">
+        <input type="number" id="s4Mark" placeholder="Mark % (e.g. 67)" oninput="calcWeightedScore()">
+      </div>
+      <div class="subj-row">
+        <input type="text" id="s5Name" placeholder="Course 5 (e.g. English / Communication)">
+        <input type="number" id="s5Mark" placeholder="Mark % (e.g. 70)" oninput="calcWeightedScore()">
+      </div>
+
+      <h3>Step 4: Quality of Skills (25% Weight) &amp; Growth Area</h3>
+      <div class="grid-2">
+        <div>
+          <label>1. English Speaking</label>
+          <select id="skEnglish" onchange="calcWeightedScore()">
+            <option value="95">Native</option><option value="90" selected>Fluent</option><option value="85">Advanced</option><option value="75">Good</option><option value="60">Basic</option>
+          </select>
+        </div>
+        <div>
+          <label>2. Local Languages (Bemba, Nyanja, Tonga, Lozi, etc.)</label>
+          <select id="skLocal" onchange="calcWeightedScore()">
+            <option value="95" selected>Native</option><option value="90">Fluent</option><option value="85">Advanced</option><option value="75">Good</option><option value="60">Basic</option>
+          </select>
+        </div>
+        <div>
+          <label>3. Writing &amp; Report Drafting</label>
+          <select id="skWriting" onchange="calcWeightedScore()">
+            <option value="90" selected>Advanced</option><option value="78">Good</option><option value="62">Basic</option>
+          </select>
+        </div>
+        <div>
+          <label>4. Computer &amp; MS Excel</label>
+          <select id="skExcel" onchange="calcWeightedScore()">
+            <option value="90" selected>Advanced</option><option value="78">Good</option><option value="62">Basic</option>
+          </select>
+        </div>
+        <div>
+          <label>5. Fieldwork &amp; Technical Execution</label>
+          <select id="skField" onchange="calcWeightedScore()">
+            <option value="90" selected>Advanced</option><option value="78">Good</option><option value="62">Basic</option>
+          </select>
+        </div>
+        <div>
+          <label>6. Teamwork &amp; Leadership</label>
+          <select id="skTeam" onchange="calcWeightedScore()">
+            <option value="90" selected>Advanced</option><option value="78">Good</option><option value="62">Basic</option>
+          </select>
+        </div>
+        <div>
+          <label>7. Problem Solving</label>
+          <select id="skProblem" onchange="calcWeightedScore()">
+            <option value="90" selected>Advanced</option><option value="78">Good</option><option value="62">Basic</option>
+          </select>
+        </div>
+        <div>
+          <label>8. State 1 Honest Growth Area *</label>
+          <input type="text" id="yGrowth" placeholder="e.g. Learning advanced GIS mapping">
+        </div>
+      </div>
+
+      <!-- Live Weighted Rating Score Display -->
+      <div class="score-panel">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-weight:800; font-size:1rem;">🏆 Overall Candidate Rating (Weighted):</span>
+          <span id="totalWeightedBadge" style="font-size:1.35rem; font-weight:900; background:#25d366; color:#052e16; padding:3px 12px; border-radius:20px;">0.0 / 100</span>
+        </div>
+        <div class="score-breakdown">
+          <div class="score-pill">📚 Courses (50%): <strong id="bdCourses">0.0</strong></div>
+          <div class="score-pill">🛠️ Skills Quality (25%): <strong id="bdSkills">0.0</strong></div>
+          <div class="score-pill">🔒 Hidden Prof. Index (15%): <strong id="bdHidden">12.0</strong></div>
+          <div class="score-pill">💼 Knowledge/Exp (10%): <strong id="bdExp">8.5</strong></div>
+        </div>
+      </div>
+
+      <div style="margin-top:18px;">
+        <button type="button" class="btn btn-wa" onclick="submitYouthCard()">📲 Submit Talent Card &amp; Photo via WhatsApp (0972440523)</button>
+      </div>
     </div>
   </div>
 
-  <!-- ADMIN PANEL -->
-  <div id="admin" class="panel">
-    <div id="loginBox" class="card" style="max-width:420px;">
-      <h3>🔐 Admin Login</h3>
-      <input id="admEmail" type="email" placeholder="Admin Email">
-      <input id="admPass" type="password" placeholder="Admin Password">
-      <button class="btn btn-blue" onclick="adminLogin()">Sign In</button>
-    </div>
+  <!-- TAB 3: WHATSAPP VIDEO CALL SCHEDULER -->
+  <div id="videoTab" class="section">
+    <div class="card">
+      <h2>📹 Direct WhatsApp Video Call Interview Scheduler</h2>
+      <p style="font-size:0.9rem; color:var(--muted); margin-top:0;">
+        No broken browser cameras or extra apps needed! Generate a direct <strong>WhatsApp Video Call Link (`wa.me`)</strong> that opens a chat with the candidate and lets you tap the <strong>📹 Video Call icon</strong> inside WhatsApp immediately.
+      </p>
 
-    <div id="adminDash" class="card" style="display:none;">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <h3 style="margin:0;">Publish Live Candidate</h3>
-        <button class="btn btn-red" onclick="adminLogout()">Logout</button>
+      <div class="video-studio">
+        <div class="grid-2">
+          <div>
+            <label>Employer / Company Name</label>
+            <input type="text" id="vidCompany" placeholder="e.g. Kafue Aqua Farms Ltd" oninput="updateWaVideoLink()">
+          </div>
+          <div>
+            <label>Candidate Name</label>
+            <input type="text" id="vidCandName" placeholder="e.g. Chanda Mwansa" oninput="updateWaVideoLink()">
+          </div>
+          <div>
+            <label>Candidate WhatsApp Number (e.g. 097XXXXXXX)</label>
+            <input type="tel" id="vidCandPhone" placeholder="e.g. 097XXXXXXX" oninput="updateWaVideoLink()">
+          </div>
+          <div>
+            <label>Interview Date &amp; Time</label>
+            <input type="text" id="vidTime" placeholder="e.g. Today at 14:30 hrs" oninput="updateWaVideoLink()">
+          </div>
+        </div>
+
+        <div style="margin-top:12px;">
+          <label>Direct WhatsApp Video Call Launch Link:</label>
+          <div class="link-box" id="waVideoLinkDisplay">https://wa.me/260972440523?text=...</div>
+        </div>
+
+        <div class="grid-2" style="margin-top:12px;">
+          <a id="launchWaVideoBtn" class="btn btn-wa-video" href="https://wa.me/260972440523?text=Hello!%20Ready%20for%20our%2099Jobs%20Zambia%20WhatsApp%20Video%20Call%20Interview." target="_blank">📹 Open WhatsApp &amp; Start Video Call</a>
+          <button type="button" class="btn btn-wa" onclick="copyWaVideoLink()">📋 Copy WhatsApp Video Invite Link</button>
+        </div>
       </div>
-      <select id="aTier">
-        <option value="VIP">VIP Verified (K15 Unlock)</option>
-        <option value="STD">Standard (K5 Unlock)</option>
-      </select>
-      <input id="aName" placeholder="Candidate Full Name *">
-      <input id="aPhoto" placeholder="Photo URL (or leave blank for default avatar)">
-      <input id="aInst" placeholder="Graduated Institution (e.g. Copperbelt University) *">
-      <input id="aQual" placeholder="Qualification & Year (e.g. BSc Fisheries, 2025) *">
-      <input id="aField" placeholder="Field of Study (e.g. Fisheries & Aquaculture) *">
-      <input id="aDist" placeholder="District (e.g. Lusaka) *">
-      <input id="aCourses" placeholder="Top 5 Courses (e.g. Aquaculture 84%, Nutrition 81%...) *">
-      <input id="aSkills" placeholder="Skills Summary *">
-      <input id="aExp" placeholder="Experience Summary *">
-      <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:6px;">
-        <input id="sExp" type="number" max="30" placeholder="Exp /30">
-        <input id="sSkill" type="number" max="30" placeholder="Skill /30">
-        <input id="sCourse" type="number" max="25" placeholder="Course /25">
-        <input id="sProf" type="number" max="5" step="0.5" placeholder="Prof /5">
-      </div>
-      <button class="btn btn-blue" onclick="addCandidate()">➕ Publish to Live Board</button>
-      <hr style="margin:18px 0;">
-      <h4>Manage Live Candidates</h4>
-      <div id="adminList"></div>
     </div>
   </div>
+
+  <!-- TAB 4: RATING FORMULA & PLATFORM RULES -->
+  <div id="rulesTab" class="section">
+    <div class="card">
+      <h2>📜 Candidate Rating Formula, Hired Policy &amp; Platform Rules</h2>
+
+      <div style="background:#e0f2fe; border:1px solid #7dd3fc; border-radius:10px; padding:14px; margin-bottom:16px;">
+        <h3 style="margin-top:0; color:#0c4a6e;">📊 How Every Candidate Is Rated (100% Total)</h3>
+        <ul>
+          <li><strong>50% — Course Ratings:</strong> Calculated directly from the candidate's Top 5 academic subject percentage marks.</li>
+          <li><strong>25% — Quality of Skills:</strong> Calculated from their verified levels across English, Local Languages, Writing, MS Excel, Fieldwork, Teamwork, and Problem Solving.</li>
+          <li><strong>15% — Hidden Professional Index:</strong> Internal quality score verified by 99Jobs Zambia Admin based on profile completeness, document authenticity (NRC/transcripts), responsiveness, and VIP verification status (VIP Verified candidates earn full 15/15; Standard unverified profiles start at 11/15).</li>
+          <li><strong>10% — Knowledge &amp; Experience:</strong> Scored based on real field attachments, internships, enumerator/volunteer roles, and industry work history.</li>
+        </ul>
+      </div>
+
+      <div class="rule-grid">
+        <div class="do-box">
+          <h3 style="color:#065f46; margin-top:0;">✅ THE DO's (Trust &amp; Hired Candidate Policy)</h3>
+          <ul>
+            <li><strong>DO display "✅ HIRED" badges for 14–30 days:</strong> When a candidate gets hired, switch their card to <strong>✅ HIRED</strong> so employers and youth see real placements happening—while disabling paid unlocks so nobody wastes money on a taken candidate.</li>
+            <li><strong>DO keep Standard Talent Cards 100% free:</strong> Youth never pay to create a basic card or attend WhatsApp video interviews.</li>
+            <li><strong>DO deliver full value for K50 VIP youth:</strong> Every K50 VIP candidate gets a tailored CV, enhanced portrait photo, Verified Gold Badge, maximum 15% Hidden Professional score, and top-of-board placement.</li>
+            <li><strong>DO use WhatsApp Video Calls (`wa.me`) for interviews:</strong> Every unlock gives the employer direct WhatsApp Video Call access—reliable on any Zambian mobile network.</li>
+          </ul>
+        </div>
+        <div class="dont-box">
+          <h3 style="color:#991b1b; margin-top:0;">❌ THE DON'Ts (Strict Prohibitions)</h3>
+          <ul>
+            <li><strong>DON'T charge placement commissions:</strong> Employers pay upfront unlock fees (K5 / K15) or K150/month—zero post-hire commission chasing.</li>
+            <li><strong>DON'T charge employers for an already-hired candidate:</strong> If someone gets hired, mark their card <strong>✅ HIRED</strong> immediately.</li>
+            <li><strong>DON'T expose personal phone numbers or raw Hidden Professional notes publicly:</strong> Only unlocked employers receive the candidate's direct WhatsApp Video Call link.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
 </div>
 
-<!-- Tab switching works immediately even before Firebase finishes loading -->
+<!-- Floating Direct WhatsApp Help Link -->
+<a class="float-wa" href="https://wa.me/260972440523?text=Hello%2099Jobs%20Zambia!%20I%20have%20a%20question." target="_blank">
+  💬 WhatsApp Support (0972440523)
+</a>
+
 <script>
-  function showTab(id) {
-    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-    document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('active'));
-    document.getElementById(id).classList.add('active');
-    document.getElementById('tab-' + id).classList.add('active');
+  const ADMIN_WA = "260972440523";
+  let selectedYouthTier = "FREE";
+
+  // Helper to generate clean SVG portrait avatars with initials & distinct professional tones
+  function makeAvatar(initials, bg1, bg2) {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="${bg1}"/>
+          <stop offset="100%" stop-color="${bg2}"/>
+        </linearGradient>
+      </defs>
+      <rect width="120" height="120" fill="url(#g)"/>
+      <circle cx="60" cy="44" r="21" fill="rgba(255,255,255,0.88)"/>
+      <path d="M24 112 C24 80, 96 80, 96 112" fill="rgba(255,255,255,0.88)"/>
+      <text x="60" y="51" font-family="system-ui, sans-serif" font-size="18" font-weight="800" fill="${bg1}" text-anchor="middle">${initials}</text>
+    </svg>`;
+    return "data:image/svg+xml," + encodeURIComponent(svg);
   }
 
-  function sendYouthWA() {
-    const name = document.getElementById('yName').value.trim();
-    const inst = document.getElementById('yInst').value.trim();
-    const qual = document.getElementById('yQual').value.trim();
-    const dist = document.getElementById('yDist').value.trim();
-    const phone = document.getElementById('yPhone').value.trim();
-    if (!name || !inst || !qual || !phone) {
-      alert("Please fill in your Name, Graduated Institution, Qualification, and WhatsApp Number.");
+  // Sample Candidates with Weighted Ratings (Courses 50%, Skills 25%, Hidden Prof 15%, Experience 10%) & Hired Status
+  const sampleCandidates = [
+    {
+      id: "YC-101",
+      tier: "VIP",
+      status: "AVAILABLE",
+      name: "Chanda Mwansa",
+      age: 25,
+      district: "Lusaka / Siavonga",
+      qual: "Degree",
+      field: "Fisheries & Aquaculture",
+      year: "2025",
+      avatar: makeAvatar("CM", "#0369a1", "#064e3b"),
+      courseAvg: 78.2,
+      skillScore: 91.0,
+      hiddenProfScore: 100, // 15/15 (VIP Verified)
+      expScore: 90.0,
+      subjects: ["Aquaculture Systems 84%", "Fish Nutrition 81%", "Water Quality 79%", "English 75%", "Mathematics 72%"],
+      skills: ["English: Fluent", "Bemba/Nyanja: Native", "MS Excel: Advanced", "Fieldwork: Advanced", "Report Writing: Advanced"],
+      growth: "Learning advanced GIS & pond mapping",
+      exp: "Field Associate at WorldFish Zambia & 2022 Census Enumerator"
+    },
+    {
+      id: "YC-102",
+      tier: "VIP",
+      status: "HIRED",
+      hiredBy: "Copperbelt Agri-Logistics Ltd",
+      name: "Bupe Mulenga",
+      age: 26,
+      district: "Kitwe",
+      qual: "Degree",
+      field: "Accounting & Finance",
+      year: "2024",
+      avatar: makeAvatar("BM", "#6d28d9", "#0369a1"),
+      courseAvg: 81.0,
+      skillScore: 92.0,
+      hiddenProfScore: 100,
+      expScore: 95.0,
+      subjects: ["Financial Reporting 85%", "Auditing 82%", "Taxation (ZRA) 80%", "Cost Accounting 79%", "Business Law 79%"],
+      skills: ["English: Fluent", "Bemba: Native", "MS Excel & Sage: Advanced", "Teamwork: Advanced", "Problem Solving: Advanced"],
+      growth: "Completing ZICA Licentiate final papers",
+      exp: "1 year Accounts Assistant at Copperbelt Logistics Ltd"
+    },
+    {
+      id: "YC-103",
+      tier: "VIP",
+      status: "AVAILABLE",
+      name: "Thabo Phiri",
+      age: 24,
+      district: "Chipata",
+      qual: "Degree",
+      field: "Agriculture & Agribusiness",
+      year: "2025",
+      avatar: makeAvatar("TP", "#047857", "#0284c7"),
+      courseAvg: 79.6,
+      skillScore: 89.0,
+      hiddenProfScore: 100,
+      expScore: 85.0,
+      subjects: ["Crop Production 83%", "Soil Science 80%", "Agribusiness Mgmt 81%", "Extension Services 78%", "Statistics 76%"],
+      skills: ["English: Fluent", "Nyanja/Tumbuka: Native", "Fieldwork: Advanced", "Report Drafting: Advanced", "Leadership: Advanced"],
+      growth: "Building digital farm record-keeping templates",
+      exp: "Outgrower Extension Intern with Eastern Agri-Coop"
+    },
+    {
+      id: "YC-104",
+      tier: "FREE",
+      status: "AVAILABLE",
+      name: "Lubinda Simasiku",
+      age: 23,
+      district: "Lusaka",
+      qual: "Diploma",
+      field: "Civil & Electrical Engineering",
+      year: "2025",
+      avatar: makeAvatar("LS", "#0284c7", "#334155"),
+      courseAvg: 74.4,
+      skillScore: 82.0,
+      hiddenProfScore: 75, // Standard unverified baseline
+      expScore: 80.0,
+      subjects: ["Power Systems 78%", "Electrical Installation 77%", "Engineering Math 72%", "AutoCAD 74%", "Technical Drawing 71%"],
+      skills: ["English: Good", "Lozi/Nyanja: Native", "Fieldwork: Advanced", "MS Excel: Good", "Problem Solving: Advanced"],
+      growth: "Practicing solar inverter sizing & installation",
+      exp: "6 months Industrial Attachment at ZESCO Sub-station"
+    }
+  ];
+
+  function computeTotalRating(c) {
+    // 50% Courses + 25% Skills + 15% Hidden Professional + 10% Knowledge & Experience
+    const total = (c.courseAvg * 0.50) + (c.skillScore * 0.25) + (c.hiddenProfScore * 0.15) + (c.expScore * 0.10);
+    return total.toFixed(1);
+  }
+
+  function switchTab(tabId) {
+    document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.getElementById(tabId).classList.add("active");
+    const btn = document.getElementById("btn-" + tabId);
+    if (btn) btn.classList.add("active");
+  }
+
+  function renderCards() {
+    const fieldFilter = document.getElementById("filterField").value;
+    const qualFilter = document.getElementById("filterQual").value;
+    const statusFilter = document.getElementById("filterStatus").value;
+    const container = document.getElementById("cardsContainer");
+
+    const filtered = sampleCandidates.filter(c => {
+      const matchField = (fieldFilter === "ALL" || c.field === fieldFilter);
+      const matchQual = (qualFilter === "ALL" || c.qual === qualFilter);
+      const matchStatus = (statusFilter === "ALL" || c.status === statusFilter);
+      return matchField && matchQual && matchStatus;
+    });
+
+    // Sort: Available VIP first, then Available Standard, then Hired showcase
+    filtered.sort((a, b) => {
+      if (a.status !== b.status) return a.status === "AVAILABLE" ? -1 : 1;
+      if (a.tier !== b.tier) return a.tier === "VIP" ? -1 : 1;
+      return parseFloat(computeTotalRating(b)) - parseFloat(computeTotalRating(a));
+    });
+
+    container.innerHTML = filtered.map(c => {
+      const isVip = c.tier === "VIP";
+      const isHired = c.status === "HIRED";
+      const unlockFee = isVip ? "K15" : "K5";
+      const totalScore = computeTotalRating(c);
+
+      const waUnlockText = encodeURIComponent(
+        `Hello 99Jobs Zambia! I want to UNLOCK candidate ${c.name} (${c.id} - ${c.field}, Rating: ${totalScore}/100) for ${unlockFee} so I can start a WhatsApp Video Call Interview.`
+      );
+
+      let cardClass = "talent-card";
+      if (isHired) cardClass += " hired-card";
+      else if (isVip) cardClass += " vip-card";
+
+      let badgeHtml = `<span class="badge badge-free">STANDARD</span>`;
+      if (isHired) badgeHtml = `<span class="badge badge-hired">✅ HIRED</span>`;
+      else if (isVip) badgeHtml = `<span class="badge badge-vip">👑 VIP VERIFIED</span>`;
+
+      const actionHtml = isHired
+        ? `<div class="btn btn-hired">🎉 Placed at ${c.hiredBy || "Partner Employer"}</div>`
+        : `<a class="btn ${isVip ? 'btn-gold' : 'btn-wa'}" href="https://wa.me/${ADMIN_WA}?text=${waUnlockText}" target="_blank">
+             🔓 Unlock WhatsApp Video Call (${unlockFee})
+           </a>`;
+
+      return `
+        <div class="${cardClass}">
+          <div>
+            <div class="profile-top">
+              <div class="avatar-wrap">
+                <img class="avatar-img" src="${c.avatar}" alt="${c.name}">
+              </div>
+              <div style="flex:1;">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:4px;">
+                  <h3 class="tc-name">${c.name} (${c.age})</h3>
+                  ${badgeHtml}
+                </div>
+                <div class="tc-meta">📍 ${c.district} • 🎓 ${c.qual} (${c.year})</div>
+                <div style="font-size:0.84rem; font-weight:800; color:#0369a1;">${c.field}</div>
+              </div>
+            </div>
+
+            <!-- Weighted Rating Meter -->
+            <div class="rating-box">
+              <div class="rating-header">
+                <span>🏆 Overall Weighted Rating</span>
+                <span class="badge badge-score">${totalScore} / 100</span>
+              </div>
+              <div class="meter-track">
+                <div class="meter-fill" style="width:${totalScore}%;"></div>
+              </div>
+              <div class="rating-weights">
+                <span>Courses (50%): <strong>${(c.courseAvg * 0.5).toFixed(1)}</strong></span>
+                <span>Skills (25%): <strong>${(c.skillScore * 0.25).toFixed(1)}</strong></span>
+                <span>Prof. Index (15%): <strong>${(c.hiddenProfScore * 0.15).toFixed(1)}</strong></span>
+                <span>Exp (10%): <strong>${(c.expScore * 0.10).toFixed(1)}</strong></span>
+              </div>
+            </div>
+
+            <div style="font-size:0.81rem; color:#1e293b; margin-bottom:6px;">
+              <strong>Experience:</strong> ${c.exp}
+            </div>
+
+            <div class="tc-section">
+              <strong>Top 5 Courses (Avg ${c.courseAvg}%):</strong>
+              <div class="pill-list">
+                ${c.subjects.map(s => `<span class="pill">${s}</span>`).join("")}
+              </div>
+            </div>
+
+            <div class="tc-section">
+              <strong>Quality of Skills (25%):</strong>
+              <div class="pill-list">
+                ${c.skills.map(sk => `<span class="pill" style="background:#e0f2fe; border-color:#7dd3fc; color:#0c4a6e;">${sk}</span>`).join("")}
+              </div>
+            </div>
+
+            <div class="growth-box">
+              <strong>🌱 Growth Area:</strong> ${c.growth}
+            </div>
+          </div>
+
+          <div class="tc-actions">
+            ${actionHtml}
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function previewYouthPhoto(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      document.getElementById("yPhotoPreview").src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function selectYouthTier(tier) {
+    selectedYouthTier = tier;
+    document.getElementById("boxFree").className = "tier-box" + (tier === "FREE" ? " selected-free" : "");
+    document.getElementById("boxVip").className = "tier-box" + (tier === "VIP" ? " selected-vip" : "");
+    calcWeightedScore();
+  }
+
+  function calcWeightedScore() {
+    // 1. Courses (50%)
+    const marks = [1, 2, 3, 4, 5]
+      .map(i => parseFloat(document.getElementById(`s${i}Mark`).value))
+      .filter(v => !isNaN(v) && v >= 0 && v <= 100);
+    const courseAvg = marks.length ? (marks.reduce((a, b) => a + b, 0) / marks.length) : 0;
+    const coursePts = courseAvg * 0.50;
+
+    // 2. Skills Quality (25%)
+    const skillIds = ["skEnglish", "skLocal", "skWriting", "skExcel", "skField", "skTeam", "skProblem"];
+    const skillVals = skillIds.map(id => parseFloat(document.getElementById(id).value));
+    const skillAvg = skillVals.reduce((a, b) => a + b, 0) / skillVals.length;
+    const skillPts = skillAvg * 0.25;
+
+    // 3. Hidden Professional Index (15%) - 15.0 for VIP Verified, 11.25 for Free Standard
+    const hiddenPts = selectedYouthTier === "VIP" ? 15.0 : 11.25;
+
+    // 4. Knowledge & Experience (10%)
+    const expVal = parseFloat(document.getElementById("yExpLevel").value);
+    const expPts = expVal * 0.10;
+
+    const total = (coursePts + skillPts + hiddenPts + expPts).toFixed(1);
+
+    document.getElementById("bdCourses").textContent = `${coursePts.toFixed(1)} / 50`;
+    document.getElementById("bdSkills").textContent = `${skillPts.toFixed(1)} / 25`;
+    document.getElementById("bdHidden").textContent = `${hiddenPts.toFixed(1)} / 15`;
+    document.getElementById("bdExp").textContent = `${expPts.toFixed(1)} / 10`;
+    document.getElementById("totalWeightedBadge").textContent = `${total} / 100`;
+
+    return { total, courseAvg: courseAvg.toFixed(1), coursePts: coursePts.toFixed(1), skillPts: skillPts.toFixed(1), hiddenPts: hiddenPts.toFixed(1), expPts: expPts.toFixed(1) };
+  }
+
+  function submitYouthCard() {
+    const name = document.getElementById("yName").value.trim();
+    const age = document.getElementById("yAge").value.trim();
+    const district = document.getElementById("yDistrict").value.trim();
+    const phone = document.getElementById("yPhone").value.trim();
+    const qual = document.getElementById("yQual").value;
+    const field = document.getElementById("yField").value.trim();
+    const year = document.getElementById("yYear").value.trim();
+    const exp = document.getElementById("yExp").value.trim();
+    const growth = document.getElementById("yGrowth").value.trim();
+    const scores = calcWeightedScore();
+
+    if (!name || !district || !phone || !field) {
+      alert("Please fill in your Full Name, District, WhatsApp Number, and Field of Study.");
       return;
     }
-    const txt =
-      `*🇿🇲 NEW TALENT CARD (${document.getElementById('yTier').value})*\n` +
-      `*Name:* ${name}\n` +
-      `*Institution:* ${inst}\n` +
-      `*Qualification:* ${qual}\n` +
-      `*District:* ${dist}\n` +
-      `*WhatsApp:* ${phone}\n` +
-      `*Courses:* ${document.getElementById('yCourses').value}\n` +
+
+    const subjects = [1, 2, 3, 4, 5].map(i => {
+      const sn = document.getElementById(`s${i}Name`).value.trim();
+      const sm = document.getElementById(`s${i}Mark`).value.trim();
+      return sn && sm ? `${sn}: ${sm}%` : null;
+    }).filter(Boolean).join(", ");
+
+    const skills = [
+      `English: ${document.getElementById("skEnglish").selectedOptions[0].text}`,
+      `Local Lang: ${document.getElementById("skLocal").selectedOptions[0].text}`,
+      `Writing: ${document.getElementById("skWriting").selectedOptions[0].text}`,
+      `MS Excel: ${document.getElementById("skExcel").selectedOptions[0].text}`,
+      `Fieldwork: ${document.getElementById("skField").selectedOptions[0].text}`,
+      `Teamwork: ${document.getElementById("skTeam").selectedOptions[0].text}`,
+      `Problem Solving: ${document.getElementById("skProblem").selectedOptions[0].text}`
+    ].join(" | ");
+
+    const tierLabel = selectedYouthTier === "VIP"
+      ? "👑 VIP VERIFIED PACKAGE (K50 — Tailored CV, Portrait Photo & Top Priority)"
+      : "🆓 FREE STANDARD CARD (K0)";
+
+    const msg =
+      `*🎓 99JOBS ZAMBIA — NEW TALENT CARD*
+` +
+      `*Package:* ${tierLabel}
+` +
+      `*Overall Weighted Score:* ${scores.total}/100 (Courses: ${scores.coursePts}/50 | Skills: ${scores.skillPts}/25 | Prof Index: ${scores.hiddenPts}/15 | Exp: ${scores.expPts}/10)
+` +
+      `*Name:* ${name} (Age ${age})
+` +
+      `*District:* ${district}
+` +
+      `*WhatsApp:* ${phone}
+` +
+      `*Qualification:* ${qual} in ${field} (${year})
+` +
+      `*Experience:* ${exp}
+` +
+      `*Top 5 Courses (Avg ${scores.courseAvg}%):* ${subjects}
+` +
+      `*7 Workplace Skills:* ${skills}
+` +
+      `*Growth Area:* ${growth}
+
+` +
+      `_📸 I am attaching my profile picture right below this message so you can publish it on my 99Jobs Zambia Talent Card!_`;
+
+    window.open(`https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(msg)}`, "_blank");
+  }
+
+  function updateWaVideoLink() {
+    const comp = document.getElementById("vidCompany").value.trim() || "Hiring Company";
+    const cand = document.getElementById("vidCandName").value.trim() || "Candidate";
+    const time = document.getElementById("vidTime").value.trim() || "Today";
+    let rawPhone = document.getElementById("vidCandPhone").value.trim().replace(/\D/g, "");
+
+    if (rawPhone.startsWith("0")) {
+      rawPhone = "260" + rawPhone.substring(1);
+    }
+    const targetNumber = rawPhone || ADMIN_WA;
+
+    const inviteText =
+      `Hello ${cand}! 👋
+
+` +
+      `*${comp}* has unlocked your Talent Card on *99Jobs Zambia* and is ready for your live *WhatsApp Video Call Interview*.
+
+` +
+      `🗓 *Scheduled Time:* ${time}
+` +
+      `📹 *How to Join:* Simply reply "READY" here and tap the WhatsApp Video Call icon at the top right of this chat! 🇿🇲`;
+
+    const fullLink = `https://wa.me/${targetNumber}?text=${encodeURIComponent(inviteText)}`;
+    document.getElementById("waVideoLinkDisplay").textContent = fullLink;
+    document.getElementById("launchWaVideoBtn").href = fullLink;
+    return fullLink;
+  }
+
+  function copyWaVideoLink() {
+    const link = updateWaVideoLink();
+    navigator.clipboard.writeText(link).then(() => {
+      alert("WhatsApp Video Call invite link copied! You can paste and send it anytime.");
+    });
+  }
+
+  // Initialize calculations and cards
+  calcWeightedScore();
+  renderCards();
+</script>
+</body>
+</html>
